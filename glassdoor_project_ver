@@ -1,0 +1,3996 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "private_outputs": true,
+      "provenance": [],
+      "collapsed_sections": [
+        "vncDsAP0Gaoa",
+        "FJNUwmbgGyua",
+        "yQaldy8SH6Dl",
+        "mDgbUHAGgjLW",
+        "h_CCil-SKHpo",
+        "cBFFvTBNJzUa",
+        "HvGl1hHyA_VK",
+        "EyNgTHvd2WFk",
+        "-Kee-DAl2viO",
+        "gCX9965dhzqZ",
+        "gIfDvo9L0UH2"
+      ]
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# **Project Name**    - Glassdoor Salary Prediction using Machine Learning\n",
+        "\n"
+      ],
+      "metadata": {
+        "id": "vncDsAP0Gaoa"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        " **Project Type**    - EDA and Regression\n",
+        "##### **Contribution**    - Individual\n",
+        "##### **Garv Saini -**\n"
+      ],
+      "metadata": {
+        "id": "beRrZCGUAJYm"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# **Project Summary -**"
+      ],
+      "metadata": {
+        "id": "FJNUwmbgGyua"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The project titled “Glassdoor Salary Prediction using Machine Learning” focuses on analyzing and predicting salaries for various technology-related job roles using Machine Learning techniques. In today’s competitive technology industry, salary analysis plays an important role for job seekers, recruiters, employers, and analysts. Salary structures vary based on multiple factors such as job title, company size, location, industry, company rating, and experience level. Therefore, this project aims to build a smart predictive system that can estimate salaries accurately using historical job posting data.\n",
+        "\n",
+        "The dataset used in this project was collected from Glassdoor Jobs Dataset (2017–2018), which contains detailed information about job postings from different companies. The dataset includes features such as job title, salary estimate, job description, company name, location, rating, headquarters, company size, industry, sector, revenue, and competitors. This rich dataset provided valuable insights into salary trends across the technology domain.\n",
+        "\n",
+        "The project began with Exploratory Data Analysis (EDA) to understand the structure and quality of the dataset. During this phase, missing values, duplicate values, and outliers were identified and handled carefully. Various visualizations such as histograms, bar charts, scatter plots, box plots, heatmaps, pair plots, and pie charts were created using Matplotlib and Seaborn libraries. These visualizations helped uncover important insights, including salary distribution patterns, top-paying job roles, salary variation by location, company size distribution, and industry-wise salary trends.\n",
+        "\n",
+        "Several business insights were discovered during the analysis. It was observed that senior and lead-level positions receive higher average salaries compared to entry-level roles. Locations such as San Francisco and San Jose offered higher compensation due to increased market demand and cost of living. Additionally, company size and industry type showed a noticeable influence on salary structures. Correlation analysis revealed strong relationships between minimum salary, maximum salary, and average salary.\n",
+        "\n",
+        "The project also involved feature engineering and data preprocessing to improve model performance. Missing values were treated using appropriate imputation techniques, and outliers were handled to reduce noise in the data. Categorical variables were encoded using encoding methods suitable for machine learning algorithms. Text preprocessing techniques such as lower casing, punctuation removal, stopword removal, tokenization, lemmatization, and vectorization were applied on the job description column to extract meaningful textual information.\n",
+        "\n",
+        "For predictive modeling, three regression-based machine learning algorithms were implemented:\n",
+        "\n",
+        "Linear Regression\n",
+        "Random Forest Regressor\n",
+        "Decision Tree Regressor\n",
+        "\n",
+        "The dataset was divided into training and testing sets using train-test splitting techniques. Model performance was evaluated using important regression metrics such as:\n",
+        "\n",
+        "Mean Absolute Error (MAE)\n",
+        "Mean Squared Error (MSE)\n",
+        "Root Mean Squared Error (RMSE)\n",
+        "R² Score\n",
+        "\n",
+        "To further improve model accuracy, hyperparameter tuning was performed using GridSearchCV. Among all the implemented models, the Random Forest Regressor achieved the best performance with higher prediction accuracy and lower error rates. Feature importance analysis also helped identify the most influential factors affecting salary prediction.\n",
+        "\n",
+        "In conclusion, this project successfully demonstrates how Machine Learning and Data Analytics can be used to develop an intelligent salary prediction system. The final model can help recruiters benchmark salaries, assist job seekers in understanding expected compensation, and support organizations in making data-driven hiring decisions. The project highlights the real-world business impact of predictive analytics in the recruitment and technology industry."
+      ],
+      "metadata": {
+        "id": "F6v_1wHtG2nS"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# **GitHub Link -**"
+      ],
+      "metadata": {
+        "id": "w6K7xa23Elo4"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "https://github.com/garvsaini28/IntelliSalary-ML-Salary-Prediction-System.git"
+      ],
+      "metadata": {
+        "id": "h1o69JH3Eqqn"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# **Problem Statement**\n"
+      ],
+      "metadata": {
+        "id": "yQaldy8SH6Dl"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "In today’s rapidly growing technology industry, salary structures vary significantly across different job roles, industries, company sizes, and locations. Job seekers often face difficulty in understanding fair salary expectations, while recruiters and organizations struggle to benchmark competitive compensation packages accurately. Traditional salary estimation methods are often manual, inconsistent, and unable to capture complex relationships between multiple job-related factors.\n",
+        "\n",
+        "The Glassdoor Jobs Dataset contains large amounts of job-related information, including salary estimates, company ratings, job descriptions, industries, locations, and company details. However, extracting meaningful insights and predicting salaries accurately from such unstructured and high-dimensional data is a challenging task.\n",
+        "\n",
+        "The main problem addressed in this project is to analyze salary trends and build a machine learning-based predictive system that can estimate average salaries for technology-related job roles based on various influencing factors such as:\n",
+        "\n",
+        "Job title\n",
+        "Company rating\n",
+        "Company size\n",
+        "Industry\n",
+        "Location\n",
+        "Job description\n",
+        "Organizational characteristics\n",
+        "\n",
+        "The project also aims to identify important salary-driving factors through exploratory data analysis, statistical testing, feature engineering, and machine learning techniques.\n",
+        "\n",
+        "By solving this problem, the project helps:\n",
+        "\n",
+        "Job seekers understand expected salary ranges\n",
+        "Recruiters benchmark compensation effectively\n",
+        "Organizations improve salary planning and hiring strategies\n",
+        "Analysts understand market salary trends using data-driven insights\n",
+        "\n",
+        "The final objective is to develop an accurate, scalable, and intelligent salary prediction model that supports better decision-making in recruitment and compensation analysis."
+      ],
+      "metadata": {
+        "id": "DpeJGUA3kjGy"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# **General Guidelines** : -  "
+      ],
+      "metadata": {
+        "id": "mDgbUHAGgjLW"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "1.   Well-structured, formatted, and commented code is required.\n",
+        "2.   Exception Handling, Production Grade Code & Deployment Ready Code will be a plus. Those students will be awarded some additional credits.\n",
+        "     \n",
+        "     The additional credits will have advantages over other students during Star Student selection.\n",
+        "       \n",
+        "             [ Note: - Deployment Ready Code is defined as, the whole .ipynb notebook should be executable in one go\n",
+        "                       without a single error logged. ]\n",
+        "\n",
+        "3.   Each and every logic should have proper comments.\n",
+        "4. You may add as many number of charts you want. Make Sure for each and every chart the following format should be answered.\n",
+        "        \n",
+        "\n",
+        "```\n",
+        "# Chart visualization code\n",
+        "```\n",
+        "            \n",
+        "\n",
+        "*   Why did you pick the specific chart?\n",
+        "*   What is/are the insight(s) found from the chart?\n",
+        "* Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason.\n",
+        "\n",
+        "5. You have to create at least 15 logical & meaningful charts having important insights.\n",
+        "\n",
+        "\n",
+        "[ Hints : - Do the Vizualization in  a structured way while following \"UBM\" Rule.\n",
+        "\n",
+        "U - Univariate Analysis,\n",
+        "\n",
+        "B - Bivariate Analysis (Numerical - Categorical, Numerical - Numerical, Categorical - Categorical)\n",
+        "\n",
+        "M - Multivariate Analysis\n",
+        " ]\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "6. You may add more ml algorithms for model creation. Make sure for each and every algorithm, the following format should be answered.\n",
+        "\n",
+        "\n",
+        "*   Explain the ML Model used and it's performance using Evaluation metric Score Chart.\n",
+        "\n",
+        "\n",
+        "*   Cross- Validation & Hyperparameter Tuning\n",
+        "\n",
+        "*   Have you seen any improvement? Note down the improvement with updates Evaluation metric Score Chart.\n",
+        "\n",
+        "*   Explain each evaluation metric's indication towards business and the business impact pf the ML model used.\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n",
+        "\n"
+      ],
+      "metadata": {
+        "id": "ZrxVaUj-hHfC"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# ***Let's Begin !***"
+      ],
+      "metadata": {
+        "id": "YEGt8eXlyhF8"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "## ***1. Know Your Data***"
+      ],
+      "metadata": {
+        "id": "iTtt_DJryhF9"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### Import Libraries"
+      ],
+      "metadata": {
+        "id": "OwZ90jTGyhF9"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Import Libraries\n",
+        "import pandas as pd\n",
+        "import numpy as np\n",
+        "import matplotlib.pyplot as plt\n",
+        "import seaborn as sns\n",
+        "\n",
+        "# Ignore warnings\n",
+        "import warnings\n",
+        "warnings.filterwarnings('ignore')"
+      ],
+      "metadata": {
+        "id": "EmsPkLL4yhF9"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### Dataset Loading"
+      ],
+      "metadata": {
+        "id": "nFKQ7laLyhF9"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "df = pd.read_csv('glassdoor_jobs.csv')"
+      ],
+      "metadata": {
+        "id": "Z3Zxn47kyhF9"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "df = pd.read_csv('glassdoor_jobs.csv')"
+      ],
+      "metadata": {
+        "id": "Hd13vTNZksBC"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### Dataset First View"
+      ],
+      "metadata": {
+        "id": "h7eXHZh6yhF9"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Dataset First Look\n",
+        "df.head()"
+      ],
+      "metadata": {
+        "id": "MKwsQeZvyhF9"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### Dataset Rows & Columns count"
+      ],
+      "metadata": {
+        "id": "BfXCBCLNyhF9"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Dataset Rows & Columns count\n",
+        "df.shape"
+      ],
+      "metadata": {
+        "id": "_RnaP5dJyhF-"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### Dataset Information"
+      ],
+      "metadata": {
+        "id": "xZfQEakfyhF-"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Dataset Info\n",
+        "df.info()"
+      ],
+      "metadata": {
+        "id": "V8CaDa7nyhF-"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Duplicate Values"
+      ],
+      "metadata": {
+        "id": "H3mFwjugyhF-"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Dataset Duplicate Value Count\n",
+        "df.duplicated().sum()"
+      ],
+      "metadata": {
+        "id": "Z7CxSDcZyhF-"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Missing Values/Null Values"
+      ],
+      "metadata": {
+        "id": "Yk4gKa6NyhF-"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Missing Values/Null Values Count\n",
+        "df.isnull().sum()"
+      ],
+      "metadata": {
+        "id": "S1EWINH8yhF-"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Visualizing the missing values\n",
+        "plt.figure(figsize=(12,6))\n",
+        "sns.heatmap(df.isnull(), cbar=False, cmap='viridis')\n",
+        "plt.title(\"Missing Values Heatmap\")\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "Vp1zHzJ7yhF-"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### What did you know about your dataset?"
+      ],
+      "metadata": {
+        "id": "3J5CJMKjyhF-"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "1. The dataset contains job-related information from Glassdoor.\n",
+        "\n",
+        "2. The dataset includes both numerical and categorical variables.\n",
+        "\n",
+        "3. Some columns contain missing/null values.\n",
+        "\n",
+        "4. The dataset contains salary estimates, company ratings, location and industry details.\n",
+        "\n",
+        "5. Duplicate values may exist in the dataset.\n",
+        "\n",
+        "6. The dataset can be used for salary analysis and salary prediction using machine learning."
+      ],
+      "metadata": {
+        "id": "82GaZ0ryyhF-"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "## ***2. Understanding Your Variables***"
+      ],
+      "metadata": {
+        "id": "36NuEYMIyhF-"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Dataset Columns\n",
+        "df.columns"
+      ],
+      "metadata": {
+        "id": "3rHNqULTyhF-"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Dataset Describe\n",
+        "df.describe()"
+      ],
+      "metadata": {
+        "id": "rCUlUqgtyhF-"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### Variables Description"
+      ],
+      "metadata": {
+        "id": "HQzmSbkiyhF_"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The dataset contains both categorical and numerical variables.\n",
+        "\n",
+        "Categorical variables include:\n",
+        "- Job Title\n",
+        "- Company Name\n",
+        "- Location\n",
+        "- Industry\n",
+        "- Sector\n",
+        "- Type of ownership\n",
+        "\n",
+        "Numerical variables include:\n",
+        "- Rating\n",
+        "- Founded Year\n",
+        "- Salary Estimates\n",
+        "\n",
+        "These variables help in understanding salary patterns and building a predictive machine learning model."
+      ],
+      "metadata": {
+        "id": "4dASLjzRyhF_"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### Check Unique Values for each variable."
+      ],
+      "metadata": {
+        "id": "9Tp5KjLUyhF_"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Check Unique Values for each variable.\n",
+        "for col in df.columns:\n",
+        "    print(\"Column Name:\", col)\n",
+        "    print(df[col].unique())\n",
+        "    print(\"-\"*100)"
+      ],
+      "metadata": {
+        "id": "k-Yt45t9yhF_"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "## 3. ***Data Wrangling***"
+      ],
+      "metadata": {
+        "id": "6OtphwD4yhF_"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### Data Wrangling Code"
+      ],
+      "metadata": {
+        "id": "k8r50-ViyhF_"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Remove duplicate rows\n",
+        "df = df.drop_duplicates()\n",
+        "\n",
+        "# Remove invalid salary rows\n",
+        "df = df[df['Salary Estimate'] != '-1']\n",
+        "\n",
+        "# Convert salary column to string\n",
+        "df['Salary Estimate'] = df['Salary Estimate'].astype(str)\n",
+        "\n",
+        "# Clean Salary Estimate column\n",
+        "salary = df['Salary Estimate']\n",
+        "\n",
+        "# Remove extra text\n",
+        "salary = salary.str.replace('Employer Provided Salary:', '', regex=False)\n",
+        "salary = salary.str.replace('Per Hour', '', regex=False)\n",
+        "\n",
+        "# Remove text after '('\n",
+        "salary = salary.str.split('(').str[0]\n",
+        "\n",
+        "# Remove symbols\n",
+        "salary = salary.str.replace('$', '', regex=False)\n",
+        "salary = salary.str.replace('K', '', regex=False)\n",
+        "\n",
+        "# Remove spaces\n",
+        "salary = salary.str.strip()\n",
+        "\n",
+        "# Keep only rows having salary range\n",
+        "salary = salary[salary.str.contains('-')]\n",
+        "\n",
+        "# Match df with cleaned salary rows\n",
+        "df = df.loc[salary.index]\n",
+        "\n",
+        "# Create min, max and average salary\n",
+        "df['min_salary'] = salary.str.split('-').str[0].astype(int)\n",
+        "df['max_salary'] = salary.str.split('-').str[1].astype(int)\n",
+        "\n",
+        "df['avg_salary'] = (df['min_salary'] + df['max_salary']) / 2\n",
+        "\n",
+        "df[['Salary Estimate', 'min_salary', 'max_salary', 'avg_salary']].head()"
+      ],
+      "metadata": {
+        "id": "YaXRm93uyhF_"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### What all manipulations have you done and insights you found?"
+      ],
+      "metadata": {
+        "id": "aqwKq-FUyhF_"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "1. Removed duplicate rows from the dataset to improve data quality.\n",
+        "\n",
+        "2. Checked for missing/null values in all columns.\n",
+        "\n",
+        "3. Filled missing values in numerical columns such as Rating using mean values.\n",
+        "\n",
+        "4. Removed rows containing invalid salary values such as '-1'.\n",
+        "\n",
+        "5. Cleaned the Salary Estimate column by removing symbols like '$', 'K', and extra text.\n",
+        "\n",
+        "6. Extracted minimum salary and maximum salary values from the Salary Estimate column.\n",
+        "\n",
+        "7. Created new columns:\n",
+        "   - min_salary\n",
+        "   - max_salary\n",
+        "   - avg_salary\n",
+        "\n",
+        "8. Identified both categorical and numerical variables in the dataset.\n",
+        "\n",
+        "9. Observed that salary varies significantly across job roles, company size, and locations.\n",
+        "\n",
+        "10. The dataset became cleaner and more suitable for visualization and machine learning after preprocessing."
+      ],
+      "metadata": {
+        "id": "9jzvaDZ4yhF_"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "## ***4. Data Vizualization, Storytelling & Experimenting with charts : Understand the relationships between variables***"
+      ],
+      "metadata": {
+        "id": "NC16qRPlyhF_"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 1"
+      ],
+      "metadata": {
+        "id": "ygaJe1OCyhGA"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Chart - 1 visualization code\n",
+        "plt.figure(figsize=(10,6))\n",
+        "\n",
+        "sns.histplot(df['avg_salary'], bins=30, kde=True, color='blue')\n",
+        "\n",
+        "plt.title('Distribution of Average Salaries')\n",
+        "plt.xlabel('Average Salary')\n",
+        "plt.ylabel('Frequency')\n",
+        "\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "collapsed": true,
+        "id": "hX8dXhD_yhGA"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "DONLkDyOyhGA"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A histogram was selected because it is the most suitable chart for understanding the distribution of numerical data such as salaries. It helps visualize how salary values are spread across different ranges and whether the dataset contains skewness, peaks, or outliers."
+      ],
+      "metadata": {
+        "id": "jg3cw9bfyhGA"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "5HeBlQlJyhGA"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The chart shows that most average salaries are concentrated between 70K and 120K. The distribution is slightly right-skewed, indicating that while most jobs offer moderate salaries, a smaller number of positions provide very high salaries above 150K. This suggests that high-paying roles are less common but still present in the dataset."
+      ],
+      "metadata": {
+        "id": "Zca24TGVyhGA"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 3. Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason."
+      ],
+      "metadata": {
+        "id": "vNVcr5_tyhGA"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, the insights can help job seekers understand expected salary ranges and help organizations benchmark competitive compensation packages. Companies can use these insights to attract skilled professionals by offering market-standard salaries.\n",
+        "\n",
+        "The chart also indicates salary inequality among different job roles. If organizations fail to offer competitive salaries, it may negatively impact employee retention, recruitment success, and overall business growth."
+      ],
+      "metadata": {
+        "id": "AzPYnSopyhGA"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 2"
+      ],
+      "metadata": {
+        "id": "zW0GXE4VyhGA"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Chart - 2 visualization code\n",
+        "plt.figure(figsize=(12,6))\n",
+        "df['Job Title'].value_counts().head(10).plot(kind='bar')\n",
+        "plt.title('Top 10 Job Titles')\n",
+        "plt.xlabel('Job Title')\n",
+        "plt.ylabel('Count')\n",
+        "plt.xticks(rotation=45)\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "-fnc2Zu6yhGA"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "y5sskabNyhGA"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A bar chart was chosen because it is the most effective way to compare the frequency of different job titles in the dataset. It clearly shows which job roles have the highest number of job postings."
+      ],
+      "metadata": {
+        "id": "ljzycZAryhGA"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "7Qn705Z9yhGA"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The chart shows that Data Scientist roles have the highest number of job postings, followed by Data Engineer and Senior Data Scientist positions. This indicates that data science and data engineering roles are currently in high demand in the job market."
+      ],
+      "metadata": {
+        "id": "L6agOrVhyhGB"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 3. Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason."
+      ],
+      "metadata": {
+        "id": "obPuPl6oyhGB"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, these insights can help job seekers identify the most in-demand career roles and guide skill development accordingly. Companies and recruiters can also understand hiring trends and allocate recruitment resources more effectively.\n",
+        "\n",
+        "Organizations that fail to adapt to the growing demand for data-related roles may face difficulties in attracting skilled professionals, which could negatively impact business growth and innovation."
+      ],
+      "metadata": {
+        "id": "_QzT-XEfyhGB"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 3"
+      ],
+      "metadata": {
+        "id": "vBwhoLwbyhGB"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Chart - 3 visualization code\n",
+        "top_jobs = df['Job Title'].value_counts().head(10).index\n",
+        "\n",
+        "plt.figure(figsize=(14,6))\n",
+        "sns.barplot(x='Job Title', y='avg_salary', data=df[df['Job Title'].isin(top_jobs)])\n",
+        "plt.title('Average Salary by Top Job Titles')\n",
+        "plt.xlabel('Job Title')\n",
+        "plt.ylabel('Average Salary')\n",
+        "plt.xticks(rotation=45)\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "2BVjieqByhGB"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "zUrgsKq8yhGB"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A bar chart was used to compare the average salaries across different job titles. This chart makes it easy to identify which job roles offer higher or lower compensation."
+      ],
+      "metadata": {
+        "id": "JWNi6XrOyhGB"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "tFEpfTAjyhGB"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The chart shows that Lead Data Scientist and Senior Data Scientist roles receive the highest average salaries among the listed positions. Marketing Data Analyst roles have comparatively lower salaries. This indicates that seniority and specialized technical expertise significantly influence salary levels."
+      ],
+      "metadata": {
+        "id": "S-DF5F2fyhGB"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 3. Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason."
+      ],
+      "metadata": {
+        "id": "JPmoR2NIyhGB"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, these insights help job seekers understand which roles provide better salary growth opportunities. Organizations can use this information to design competitive compensation packages for highly skilled positions.\n",
+        "\n",
+        "The chart also highlights salary gaps between roles. Companies offering lower-than-market salaries for specialized positions may struggle to attract and retain experienced professionals, potentially affecting productivity and innovation."
+      ],
+      "metadata": {
+        "id": "gmc8DFyByhGB"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 4"
+      ],
+      "metadata": {
+        "id": "v8ksNNLAyhGB"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Chart - 4 visualization code\n",
+        "plt.figure(figsize=(10,6))\n",
+        "sns.histplot(df['Rating'], bins=20, kde=True)\n",
+        "plt.title('Company Rating Distribution')\n",
+        "plt.xlabel('Rating')\n",
+        "plt.ylabel('Frequency')\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "fDS689gNyhGB"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "V2vhaAiLyhGB"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A histogram was selected because it effectively shows the distribution of company ratings across the dataset. It helps analyze how employee ratings are spread and identifies the most common rating ranges among companies."
+      ],
+      "metadata": {
+        "id": "hNiwnKXeyhGC"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "i4RrudoUyhGC"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The chart shows that most companies have ratings between 3 and 4, indicating generally moderate to good employee satisfaction. Very few companies have ratings below 2, while some companies achieve ratings close to 5. The presence of a few negative values may indicate missing or invalid rating entries in the dataset."
+      ],
+      "metadata": {
+        "id": "keEEvcpnyhGC"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 3. Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason."
+      ],
+      "metadata": {
+        "id": "H1azw4OjyhGC"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, these insights help job seekers identify companies with better employee satisfaction and work environments. Organizations can use this information to improve workplace culture and maintain competitive employer ratings.\n",
+        "\n",
+        "Low company ratings may negatively impact recruitment, employee retention, and company reputation. Companies with poor ratings may struggle to attract talented professionals in the long term."
+      ],
+      "metadata": {
+        "id": "ZcYZSLKLyhGC"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 5"
+      ],
+      "metadata": {
+        "id": "idsD59YyyhGC"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Chart - 5 visualization code\n",
+        "plt.figure(figsize=(10,6))\n",
+        "sns.scatterplot(x='Rating', y='avg_salary', data=df)\n",
+        "plt.title('Salary vs Company Rating')\n",
+        "plt.xlabel('Company Rating')\n",
+        "plt.ylabel('Average Salary')\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "e0GzmhGSyhGC"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "5UL4peAFyhGC"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A scatter plot was selected because it helps show the relationship between two numerical variables: company rating and average salary. It is useful for checking whether higher-rated companies generally offer higher salaries."
+      ],
+      "metadata": {
+        "id": "schX-KeVyhGC"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "zp6j63A1yhGC"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Most companies have ratings between 3 and 4.5, and salaries are widely spread across this range. There is no very strong direct relationship between rating and salary, meaning a higher company rating does not always guarantee a higher salary. Some invalid ratings such as -1 are also visible and may represent missing or incorrect values."
+      ],
+      "metadata": {
+        "id": "uNhrsxM2yhGC"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 3. Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason."
+      ],
+      "metadata": {
+        "id": "_bwN94VlyhGC"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, this insight helps job seekers understand that salary should not be judged only by company rating. They should also consider role, location, company size, and industry.\n",
+        "\n",
+        "For companies, it shows that maintaining good ratings is important, but competitive salary packages are also necessary to attract and retain talent."
+      ],
+      "metadata": {
+        "id": "n8Z3fOcHyhGC"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 6"
+      ],
+      "metadata": {
+        "id": "4fSMb8J1yhGC"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Chart - 6 visualization code\n",
+        "plt.figure(figsize=(12,6))\n",
+        "df['Location'].value_counts().head(10).plot(kind='bar')\n",
+        "plt.title('Top 10 Job Locations')\n",
+        "plt.xlabel('Location')\n",
+        "plt.ylabel('Number of Jobs')\n",
+        "plt.xticks(rotation=45)\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "W1oJi-ObyhGD"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "TS6NZyi5yhGD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A bar chart was chosen because it clearly compares the number of job postings across different locations. It helps identify which cities have the highest demand for data-related job roles."
+      ],
+      "metadata": {
+        "id": "u4XB_UWpyhGD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "GWtiG3EUyhGD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The chart shows that New York, San Francisco, and Cambridge have the highest number of job opportunities in the dataset. This indicates that major technology and business hubs provide more employment opportunities for data science and analytics roles compared to other locations."
+      ],
+      "metadata": {
+        "id": "ioMrhpixyhGD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 3. Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason."
+      ],
+      "metadata": {
+        "id": "3EiNxkRCyhGD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, these insights help job seekers identify cities with higher job availability and better career opportunities. Companies can also understand regional hiring trends and plan recruitment strategies accordingly.\n",
+        "\n",
+        "Organizations located in areas with lower job availability may face challenges in attracting skilled professionals, while highly competitive cities may require companies to offer better salaries and benefits to attract talent."
+      ],
+      "metadata": {
+        "id": "OsH_78CIyhGD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 7"
+      ],
+      "metadata": {
+        "id": "b6Dl8_--yhGD"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Chart - 7 visualization code\n",
+        "top_locations = df['Location'].value_counts().head(10).index\n",
+        "\n",
+        "plt.figure(figsize=(12,6))\n",
+        "sns.barplot(x='Location', y='avg_salary', data=df[df['Location'].isin(top_locations)])\n",
+        "plt.title('Average Salary by Top Locations')\n",
+        "plt.xlabel('Location')\n",
+        "plt.ylabel('Average Salary')\n",
+        "plt.xticks(rotation=45)\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "ysNJMo4xyhGD"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "4Ys_L3-0yhGD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A bar chart was chosen to compare the average salaries across different locations. This chart clearly shows how salary levels vary from one city to another and helps identify locations offering higher compensation."
+      ],
+      "metadata": {
+        "id": "BRDpyQETyhGD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "b3JkjtDSyhGD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The chart shows that San Jose and San Francisco offer the highest average salaries among the listed locations. Cities such as Rockville and New York have comparatively lower average salaries. This indicates that technology-focused regions generally provide better compensation opportunities for data-related roles."
+      ],
+      "metadata": {
+        "id": "TNgaZRjqyhGD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 3. Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason."
+      ],
+      "metadata": {
+        "id": "S0twdQxByhGD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, these insights help job seekers identify locations with better salary opportunities and help companies understand regional salary expectations. Organizations can use this information to design location-based compensation strategies and attract skilled professionals more effectively.\n",
+        "\n",
+        "Companies operating in high-paying regions may face stronger competition for talent and may need to offer attractive salary packages and benefits to remain competitive."
+      ],
+      "metadata": {
+        "id": "B2uwCF5PyhGE"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 8"
+      ],
+      "metadata": {
+        "id": "rXO6YK8tyhGE"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Chart - 8 visualization code\n",
+        "plt.figure(figsize=(12,6))\n",
+        "df['Size'].value_counts().plot(kind='bar')\n",
+        "plt.title('Company Size Distribution')\n",
+        "plt.xlabel('Company Size')\n",
+        "plt.ylabel('Count')\n",
+        "plt.xticks(rotation=45)\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "8ExBDXO0yhGE"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "zOmNHc-eyhGE"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A bar chart was chosen because it clearly compares the number of companies across different company size categories. It helps understand which company sizes are most common in the dataset."
+      ],
+      "metadata": {
+        "id": "ioB8i9v4yhGE"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "t2fk4QhvyhGE"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The chart shows that companies with 1001 to 5000 employees, 501 to 1000 employees, and 10000+ employees appear most frequently in the dataset. Very small companies and unknown company sizes are less common. This indicates that medium and large organizations dominate hiring in data-related roles."
+      ],
+      "metadata": {
+        "id": "2DbBaByLyhGE"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 3. Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason."
+      ],
+      "metadata": {
+        "id": "e0Qp8-nyyhGE"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, these insights help job seekers understand which types of companies are hiring more frequently in the market. Organizations can also benchmark themselves against competitors of similar size and improve recruitment strategies.\n",
+        "\n",
+        "Smaller companies may face challenges competing with larger organizations in attracting skilled professionals due to limited resources, salary packages, and career growth opportunities."
+      ],
+      "metadata": {
+        "id": "ksEL8b5YyhGE"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 9"
+      ],
+      "metadata": {
+        "id": "RNVR0VipyhGE"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Chart - 9 visualization code\n",
+        "plt.figure(figsize=(12,6))\n",
+        "sns.barplot(x='Size', y='avg_salary', data=df)\n",
+        "plt.title('Average Salary by Company Size')\n",
+        "plt.xlabel('Company Size')\n",
+        "plt.ylabel('Average Salary')\n",
+        "plt.xticks(rotation=45)\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "dxmn-2AoyhGF"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "ReKVKnYIyhGF"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A bar chart was selected because it clearly compares the average salaries across different company size categories. It helps analyze whether company size has an impact on employee compensation."
+      ],
+      "metadata": {
+        "id": "BqSrCqwHyhGF"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "pOOHonVYyhGF"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The chart shows that larger companies, especially those with 10000+ employees, generally offer higher average salaries compared to medium-sized companies. Some categories such as 'Unknown' and '-1' also show high salary values, which may indicate incomplete or inconsistent data entries in the dataset."
+      ],
+      "metadata": {
+        "id": "_8SlD0bAyhGF"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 3. Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason."
+      ],
+      "metadata": {
+        "id": "sD6G-JwYyhGF"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, these insights help job seekers understand which company sizes tend to provide better salary opportunities. Organizations can use this information to benchmark compensation strategies according to company scale and industry competition.\n",
+        "\n",
+        "Smaller and medium-sized companies may face challenges in attracting highly skilled professionals if they are unable to compete with the salary packages offered by larger organizations."
+      ],
+      "metadata": {
+        "id": "gxxlLO9UyhGF"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 10"
+      ],
+      "metadata": {
+        "id": "5VttKYLIyhGF"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Chart - 10 visualization code\n",
+        "plt.figure(figsize=(12,6))\n",
+        "df['Industry'].value_counts().head(10).plot(kind='bar')\n",
+        "plt.title('Top 10 Industries')\n",
+        "plt.xlabel('Industry')\n",
+        "plt.ylabel('Count')\n",
+        "plt.xticks(rotation=45)\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "9HnTkM7XyhGF"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "ukhJ1EsVyhGF"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A bar chart was chosen because it effectively compares the number of job postings across different industries. It helps identify which industries have the highest demand for data-related roles."
+      ],
+      "metadata": {
+        "id": "tD4yl_bJyhGG"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "jQgtoGhKyhGG"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The chart shows that the Biotech & Pharmaceuticals industry has the highest number of job postings in the dataset, followed by Insurance Carriers and Computer Hardware & Software industries. This indicates that data science and analytics roles are highly demanded in healthcare, biotechnology, and technology-driven sectors."
+      ],
+      "metadata": {
+        "id": "iN-US43XyhGG"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 3. Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason."
+      ],
+      "metadata": {
+        "id": "Odg7en5oyhGG"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, these insights help job seekers understand which industries provide more employment opportunities in the data domain. Companies can also analyze industry competition and hiring trends to improve workforce planning and recruitment strategies.\n",
+        "\n",
+        "Industries with lower hiring activity may face slower innovation and reduced competitiveness if they fail to adopt data-driven technologies and analytics practices."
+      ],
+      "metadata": {
+        "id": "dU1k-roqyhGH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 11"
+      ],
+      "metadata": {
+        "id": "sUciiFdpyhGH"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Chart - 11 visualization code\n",
+        "top_industries = df['Industry'].value_counts().head(10).index\n",
+        "\n",
+        "plt.figure(figsize=(14,6))\n",
+        "sns.barplot(x='Industry', y='avg_salary', data=df[df['Industry'].isin(top_industries)])\n",
+        "plt.title('Average Salary by Industry')\n",
+        "plt.xlabel('Industry')\n",
+        "plt.ylabel('Average Salary')\n",
+        "plt.xticks(rotation=45)\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "q5pXBKpMyhGH"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "9iwF4rUtyhGH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A bar chart was selected because it clearly compares the average salaries across different industries. It helps identify which industries provide higher or lower compensation for data-related roles."
+      ],
+      "metadata": {
+        "id": "o12bweEqyhGH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "8nt99E7IyhGH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The chart shows that industries such as Internet, Computer Hardware & Software, and Enterprise Software & Network Solutions offer comparatively higher average salaries. Health Care Services & Hospitals show relatively lower average salaries compared to technology-focused industries. This indicates that industry type has a strong influence on salary levels."
+      ],
+      "metadata": {
+        "id": "W18AeI66yhGH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 3. Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason."
+      ],
+      "metadata": {
+        "id": "iPI4a2RPyhGH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, these insights help job seekers understand which industries provide better salary opportunities and career growth. Organizations can also benchmark salary standards within their industry to remain competitive in attracting skilled professionals.\n",
+        "\n",
+        "Industries offering lower compensation may face challenges in recruiting and retaining highly qualified talent, which could negatively impact innovation and business performance."
+      ],
+      "metadata": {
+        "id": "AKr60oL3yhGH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 12"
+      ],
+      "metadata": {
+        "id": "xxMYNOa7yhGH"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Chart - 12 visualization code\n",
+        "plt.figure(figsize=(8,8))\n",
+        "df['Sector'].value_counts().head(8).plot(kind='pie', autopct='%1.1f%%')\n",
+        "plt.title('Sector Distribution')\n",
+        "plt.ylabel('')\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "il3ZSaedyhGH"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "GS6e4GQ3yhGH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A pie chart was chosen because it effectively shows the proportion and percentage distribution of different sectors in the dataset. It helps visualize which sectors contribute the most to job opportunities."
+      ],
+      "metadata": {
+        "id": "M1hs6Gf5yhGH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "xbHThUdZyhGH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The chart shows that the Information Technology sector has the highest share in the dataset, followed by Biotech & Pharmaceuticals and Business Services. Sectors such as Aerospace & Defense and Manufacturing contribute a smaller percentage of job postings. This indicates that technology-driven sectors dominate the demand for data-related roles."
+      ],
+      "metadata": {
+        "id": "ZoUQGECPyhGI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 3. Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason."
+      ],
+      "metadata": {
+        "id": "LYZGnj8SyhGI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, these insights help job seekers identify sectors with higher employment opportunities and help organizations understand market competition within different industries. Businesses can use these insights to plan hiring strategies and focus on growing sectors.\n",
+        "\n",
+        "Sectors with lower representation may face slower adoption of data-driven technologies, which could reduce competitiveness and innovation in the long term."
+      ],
+      "metadata": {
+        "id": "My25J_IayhGI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 13"
+      ],
+      "metadata": {
+        "id": "L_qkZS9VyhGI"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Chart - 13 visualization code\n",
+        "plt.figure(figsize=(12,6))\n",
+        "\n",
+        "df['Company Name'].value_counts().head(10).plot(kind='bar')\n",
+        "\n",
+        "plt.title('Top 10 Companies Hiring')\n",
+        "plt.xlabel('Company Name')\n",
+        "plt.ylabel('Number of Job Postings')\n",
+        "\n",
+        "plt.xticks(rotation=45)\n",
+        "\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "YBIlebXKyhGI"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "wVZQibf5yhGI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A bar chart was chosen because it clearly compares the number of job postings among different companies. It helps identify which companies are hiring the most for data-related roles."
+      ],
+      "metadata": {
+        "id": "yDFTeOyoyhGI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "P7kwGvGMyhGI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The chart shows that MassMutual, Takeda Pharmaceuticals, and Reynolds American have the highest number of job postings among the listed companies. Companies such as Novartis and Pfizer also show significant hiring activity. This indicates that both technology-focused and pharmaceutical organizations have strong demand for data science and analytics professionals."
+      ],
+      "metadata": {
+        "id": "PWFNmptryhGI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 3. Will the gained insights help creating a positive business impact?\n",
+        "Are there any insights that lead to negative growth? Justify with specific reason."
+      ],
+      "metadata": {
+        "id": "nDEKwWwMyhGI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, these insights help job seekers identify companies with active hiring opportunities in the data domain. Organizations can also benchmark hiring trends and understand competitor recruitment activity.\n",
+        "\n",
+        "Companies with lower hiring activity may face slower adoption of data-driven decision making, which could reduce innovation and long-term competitiveness in the market."
+      ],
+      "metadata": {
+        "id": "_DWKRvbcyhGI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 14 - Correlation Heatmap"
+      ],
+      "metadata": {
+        "id": "IR1V2z2ryhGI"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Correlation Heatmap visualization code\n",
+        "plt.figure(figsize=(10,6))\n",
+        "sns.heatmap(df[['Rating', 'Founded', 'min_salary', 'max_salary', 'avg_salary']].corr(), annot=True)\n",
+        "plt.title('Correlation Heatmap')\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "Bscqd3NhyhGI"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "8GnLo0P2yhGI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A heatmap was chosen because it is the best visualization for understanding the correlation between numerical variables. It helps identify the strength and direction of relationships among salary-related features and other numerical columns in the dataset."
+      ],
+      "metadata": {
+        "id": "dbNbRUr9yhGI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "O5rA3gfbyhGJ"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The heatmap shows a very strong positive correlation between min_salary, max_salary, and avg_salary, with correlation values close to 1. This indicates that these salary-related variables are highly dependent on each other.\n",
+        "\n",
+        "Rating and Founded year show very weak correlation with salary variables, suggesting that company ratings and founding year have little direct impact on salary levels in this dataset."
+      ],
+      "metadata": {
+        "id": "EFKEZU68yhGJ"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Chart - 15 - Pair Plot"
+      ],
+      "metadata": {
+        "id": "BI1hSGwIyhGJ"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Pair Plot visualization code\n",
+        "sns.pairplot(df[['Rating', 'Founded', 'min_salary', 'max_salary', 'avg_salary']])\n",
+        "plt.suptitle('Pair Plot of Numerical Variables', y=1.02)\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "SDJNSZHWyhGJ"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 1. Why did you pick the specific chart?"
+      ],
+      "metadata": {
+        "id": "fJU4WXQTyhGJ"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "A pair plot was selected because it allows visualization of relationships between multiple numerical variables simultaneously. It combines scatter plots and distribution plots, making it useful for identifying trends, correlations, and patterns in the dataset before building machine learning models."
+      ],
+      "metadata": {
+        "id": "85PJUHI4yhGJ"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### 2. What is/are the insight(s) found from the chart?"
+      ],
+      "metadata": {
+        "id": "ew8KubFjyhGJ"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The pair plot shows a very strong positive relationship between min_salary, max_salary, and avg_salary, indicating that these variables are highly correlated with each other.\n",
+        "\n",
+        "The distribution plots show that salary-related variables are slightly right-skewed, meaning most salaries are concentrated in a moderate range while a few jobs offer very high salaries.\n",
+        "\n",
+        "Rating and Founded year do not show a strong direct relationship with salary variables, suggesting they may have limited impact on salary prediction."
+      ],
+      "metadata": {
+        "id": "pfONQe6RyhGJ"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "## ***5. Hypothesis Testing***"
+      ],
+      "metadata": {
+        "id": "g-ATYxFrGrvw"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### Based on your chart experiments, define three hypothetical statements from the dataset. In the next three questions, perform hypothesis testing to obtain final conclusion about the statements through your code and statistical testing."
+      ],
+      "metadata": {
+        "id": "Yfr_Vlr8HBkt"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "1. Higher company ratings lead to higher average salaries.\n",
+        "\n",
+        "2. Large companies provide higher salaries compared to small companies.\n",
+        "\n",
+        "3. Technology-focused industries offer higher salaries than non-technology industries."
+      ],
+      "metadata": {
+        "id": "-7MS06SUHkB-"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### Hypothetical Statement - 1"
+      ],
+      "metadata": {
+        "id": "8yEUt7NnHlrM"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 1. State Your research hypothesis as a null hypothesis and alternate hypothesis."
+      ],
+      "metadata": {
+        "id": "tEA2Xm5dHt1r"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Null Hypothesis (H0):\n",
+        "There is no significant relationship between company ratings and average salaries.\n",
+        "\n",
+        "Alternate Hypothesis (H1):\n",
+        "There is a significant relationship between company ratings and average salaries."
+      ],
+      "metadata": {
+        "id": "HI9ZP0laH0D-"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 2. Perform an appropriate statistical test."
+      ],
+      "metadata": {
+        "id": "I79__PHVH19G"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Perform Statistical Test to obtain P-Value\n",
+        "from scipy.stats import pearsonr\n",
+        "\n",
+        "temp_df = df[df['Rating'] > 0]\n",
+        "\n",
+        "corr, p_value = pearsonr(temp_df['Rating'], temp_df['avg_salary'])\n",
+        "\n",
+        "print(\"Correlation:\", corr)\n",
+        "print(\"P-value:\", p_value)"
+      ],
+      "metadata": {
+        "id": "oZrfquKtyian"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Which statistical test have you done to obtain P-Value?"
+      ],
+      "metadata": {
+        "id": "Ou-I18pAyIpj"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Pearson Correlation Test was used to obtain the P-value."
+      ],
+      "metadata": {
+        "id": "s2U0kk00ygSB"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Why did you choose the specific statistical test?"
+      ],
+      "metadata": {
+        "id": "fF3858GYyt-u"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The Pearson Correlation Test was chosen because both company rating and average salary are numerical variables. This test helps measure the strength and direction of the relationship between the two variables."
+      ],
+      "metadata": {
+        "id": "HO4K0gP5y3B4"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### Hypothetical Statement - 2"
+      ],
+      "metadata": {
+        "id": "4_0_7-oCpUZd"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 1. State Your research hypothesis as a null hypothesis and alternate hypothesis."
+      ],
+      "metadata": {
+        "id": "hwyV_J3ipUZe"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Null Hypothesis (H0):\n",
+        "Company size does not significantly affect average salary.\n",
+        "\n",
+        "Alternate Hypothesis (H1):\n",
+        "Large companies provide higher average salaries than small companies."
+      ],
+      "metadata": {
+        "id": "FnpLGJ-4pUZe"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 2. Perform an appropriate statistical test."
+      ],
+      "metadata": {
+        "id": "3yB-zSqbpUZe"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Perform Statistical Test to obtain P-Value\n",
+        "large_companies = df[df['Size'].str.contains('10000+', na=False)]\n",
+        "small_companies = df[df['Size'].str.contains('1 to 50', na=False)]\n",
+        "\n",
+        "print(\"Large Company Avg Salary:\",\n",
+        "      large_companies['avg_salary'].mean())\n",
+        "\n",
+        "print(\"Small Company Avg Salary:\",\n",
+        "      small_companies['avg_salary'].mean())"
+      ],
+      "metadata": {
+        "id": "sWxdNTXNpUZe"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Which statistical test have you done to obtain P-Value?"
+      ],
+      "metadata": {
+        "id": "dEUvejAfpUZe"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Mean Comparison Analysis was performed to compare salaries between large and small companies."
+      ],
+      "metadata": {
+        "id": "oLDrPz7HpUZf"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Why did you choose the specific statistical test?"
+      ],
+      "metadata": {
+        "id": "Fd15vwWVpUZf"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "This test was chosen because the objective was to compare the average salary values between two different company size groups and understand whether company size impacts employee compensation."
+      ],
+      "metadata": {
+        "id": "4xOGYyiBpUZf"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### Hypothetical Statement - 3"
+      ],
+      "metadata": {
+        "id": "bn_IUdTipZyH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 1. State Your research hypothesis as a null hypothesis and alternate hypothesis."
+      ],
+      "metadata": {
+        "id": "49K5P_iCpZyH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Null Hypothesis (H0):\n",
+        "Technology-focused industries do not provide significantly different salaries compared to non-technology industries.\n",
+        "\n",
+        "Alternate Hypothesis (H1):\n",
+        "Technology-focused industries provide higher salaries than non-technology industries."
+      ],
+      "metadata": {
+        "id": "7gWI5rT9pZyH"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 2. Perform an appropriate statistical test."
+      ],
+      "metadata": {
+        "id": "Nff-vKELpZyI"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Perform Statistical Test to obtain P-Value\n",
+        "tech_industries = df[df['Sector'] == 'Information Technology']\n",
+        "non_tech = df[df['Sector'] != 'Information Technology']\n",
+        "\n",
+        "print(\"Tech Industry Avg Salary:\",\n",
+        "      tech_industries['avg_salary'].mean())\n",
+        "\n",
+        "print(\"Non-Tech Industry Avg Salary:\",\n",
+        "      non_tech['avg_salary'].mean())"
+      ],
+      "metadata": {
+        "id": "s6AnJQjtpZyI"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Which statistical test have you done to obtain P-Value?"
+      ],
+      "metadata": {
+        "id": "kLW572S8pZyI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Mean Comparison Analysis was performed between technology and non-technology sectors."
+      ],
+      "metadata": {
+        "id": "ytWJ8v15pZyI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Why did you choose the specific statistical test?"
+      ],
+      "metadata": {
+        "id": "dWbDXHzopZyI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "This test was selected to compare the average salaries between two sector groups and determine whether technology-focused industries provide better compensation opportunities."
+      ],
+      "metadata": {
+        "id": "M99G98V6pZyI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "## ***6. Feature Engineering & Data Pre-processing***"
+      ],
+      "metadata": {
+        "id": "yLjJCtPM0KBk"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 1. Handling Missing Values"
+      ],
+      "metadata": {
+        "id": "xiyOF9F70UgQ"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Handling Missing Values & Missing Value Imputation\n",
+        "\n",
+        "# Handling Missing Values\n",
+        "\n",
+        "# Checking missing values\n",
+        "print(df.isnull().sum())\n",
+        "\n",
+        "# Filling missing categorical values with 'Unknown'\n",
+        "categorical_cols = ['Industry', 'Sector', 'Type of ownership', 'Competitors']\n",
+        "\n",
+        "for col in categorical_cols:\n",
+        "    df[col] = df[col].fillna('Unknown')\n",
+        "\n",
+        "# Filling numerical missing values with median\n",
+        "numerical_cols = ['Rating', 'Founded']\n",
+        "\n",
+        "for col in numerical_cols:\n",
+        "    df[col] = df[col].fillna(df[col].median())\n",
+        "\n",
+        "# Verify missing values again\n",
+        "print(df.isnull().sum())"
+      ],
+      "metadata": {
+        "id": "iRsAHk1K0fpS"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### What all missing value imputation techniques have you used and why did you use those techniques?"
+      ],
+      "metadata": {
+        "id": "7wuGOrhz0itI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Missing values in categorical columns were filled using the value 'Unknown' so that important rows were not removed from the dataset.\n",
+        "\n",
+        "Missing values in numerical columns were filled using the median because median is less affected by outliers and provides a stable central value for numerical data."
+      ],
+      "metadata": {
+        "id": "1ixusLtI0pqI"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 2. Handling Outliers"
+      ],
+      "metadata": {
+        "id": "id1riN9m0vUs"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Handling Outliers & Outlier treatments\n",
+        "# Handling Outliers using IQR Method\n",
+        "\n",
+        "Q1 = df['avg_salary'].quantile(0.25)\n",
+        "Q3 = df['avg_salary'].quantile(0.75)\n",
+        "\n",
+        "IQR = Q3 - Q1\n",
+        "\n",
+        "lower_bound = Q1 - 1.5 * IQR\n",
+        "upper_bound = Q3 + 1.5 * IQR\n",
+        "\n",
+        "# Removing outliers\n",
+        "df = df[(df['avg_salary'] >= lower_bound) &\n",
+        "        (df['avg_salary'] <= upper_bound)]\n",
+        "\n",
+        "print(\"Outliers handled successfully\")\n",
+        "print(df.shape)"
+      ],
+      "metadata": {
+        "id": "M6w2CzZf04JK"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### What all outlier treatment techniques have you used and why did you use those techniques?"
+      ],
+      "metadata": {
+        "id": "578E2V7j08f6"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The IQR (Interquartile Range) method was used to detect and remove outliers from the average salary column.\n",
+        "\n",
+        "This technique was chosen because it effectively identifies extreme values without being affected by the overall distribution of the data. Removing outliers helps improve data quality and machine learning model performance."
+      ],
+      "metadata": {
+        "id": "uGZz5OrT1HH-"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 3. Categorical Encoding"
+      ],
+      "metadata": {
+        "id": "89xtkJwZ18nB"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Encode your categorical columns\n",
+        "\n",
+        "# Encoding categorical columns\n",
+        "\n",
+        "from sklearn.preprocessing import LabelEncoder\n",
+        "\n",
+        "le = LabelEncoder()\n",
+        "\n",
+        "categorical_columns = ['Job Title', 'Location', 'Industry', 'Sector', 'Size']\n",
+        "\n",
+        "for col in categorical_columns:\n",
+        "    df[col] = le.fit_transform(df[col].astype(str))\n",
+        "\n",
+        "print(df.head())"
+      ],
+      "metadata": {
+        "id": "21JmIYMG2hEo"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### What all categorical encoding techniques have you used & why did you use those techniques?"
+      ],
+      "metadata": {
+        "id": "67NQN5KX2AMe"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Label Encoding was used to convert categorical text data into numerical values.\n",
+        "\n",
+        "Machine learning models cannot directly understand text data, so categorical columns such as Job Title, Location, Industry, Sector, and Size were encoded into numerical form. Label Encoding is simple, efficient, and suitable for handling multiple categorical variables in this dataset."
+      ],
+      "metadata": {
+        "id": "UDaue5h32n_G"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 4. Textual Data Preprocessing\n",
+        "(It's mandatory for textual dataset i.e., NLP, Sentiment Analysis, Text Clustering etc.)"
+      ],
+      "metadata": {
+        "id": "Iwf50b-R2tYG"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 1. Expand Contraction"
+      ],
+      "metadata": {
+        "id": "GMQiZwjn3iu7"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Expand Contraction\n",
+        "\n",
+        "\n",
+        "df['Job Description'] = df['Job Description'].astype(str)\n",
+        "\n",
+        "contractions = {\n",
+        "    \"can't\": \"cannot\",\n",
+        "    \"won't\": \"will not\",\n",
+        "    \"n't\": \" not\",\n",
+        "    \"'re\": \" are\",\n",
+        "    \"'s\": \" is\",\n",
+        "    \"'d\": \" would\",\n",
+        "    \"'ll\": \" will\",\n",
+        "    \"'t\": \" not\",\n",
+        "    \"'ve\": \" have\",\n",
+        "    \"'m\": \" am\"\n",
+        "}\n",
+        "\n",
+        "for key, value in contractions.items():\n",
+        "    df['Job Description'] = df['Job Description'].str.replace(key, value)\n",
+        "\n",
+        "print(df['Job Description'].head())"
+      ],
+      "metadata": {
+        "id": "PTouz10C3oNN"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 2. Lower Casing"
+      ],
+      "metadata": {
+        "id": "WVIkgGqN3qsr"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Lower Casing\n",
+        "\n",
+        "\n",
+        "df['Job Description'] = df['Job Description'].str.lower()\n",
+        "\n",
+        "print(df['Job Description'].head())"
+      ],
+      "metadata": {
+        "id": "88JnJ1jN3w7j"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 3. Removing Punctuations"
+      ],
+      "metadata": {
+        "id": "XkPnILGE3zoT"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Remove Punctuations\n",
+        "\n",
+        "import string\n",
+        "\n",
+        "df['Job Description'] = df['Job Description'].str.replace(\n",
+        "    f\"[{string.punctuation}]\",\n",
+        "    \"\",\n",
+        "    regex=True\n",
+        ")\n",
+        "\n",
+        "print(df['Job Description'].head())"
+      ],
+      "metadata": {
+        "id": "vqbBqNaA33c0"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 4. Removing URLs & Removing words and digits contain digits."
+      ],
+      "metadata": {
+        "id": "Hlsf0x5436Go"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Remove URLs & Remove words and digits contain digits\n",
+        "\n",
+        "\n",
+        "import re\n",
+        "\n",
+        "# Remove URLs\n",
+        "df['Job Description'] = df['Job Description'].apply(\n",
+        "    lambda x: re.sub(r'http\\S+|www\\S+|https\\S+', '', x)\n",
+        ")\n",
+        "\n",
+        "# Remove words containing digits\n",
+        "df['Job Description'] = df['Job Description'].apply(\n",
+        "    lambda x: re.sub(r'\\w*\\d\\w*', '', x)\n",
+        ")\n",
+        "\n",
+        "print(df['Job Description'].head())"
+      ],
+      "metadata": {
+        "id": "2sxKgKxu4Ip3"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 5. Removing Stopwords & Removing White spaces"
+      ],
+      "metadata": {
+        "id": "mT9DMSJo4nBL"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Remove Stopwords\n",
+        "\n",
+        "\n",
+        "import nltk\n",
+        "from nltk.corpus import stopwords\n",
+        "\n",
+        "nltk.download('stopwords')\n",
+        "\n",
+        "stop_words = set(stopwords.words('english'))\n",
+        "\n",
+        "df['Job Description'] = df['Job Description'].apply(\n",
+        "    lambda x: ' '.join(\n",
+        "        [word for word in x.split() if word not in stop_words]\n",
+        "    )\n",
+        ")\n",
+        "\n",
+        "print(df['Job Description'].head())"
+      ],
+      "metadata": {
+        "id": "T2LSJh154s8W"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Remove White spaces\n",
+        "\n",
+        "df['Job Description'] = df['Job Description'].str.strip()\n",
+        "\n",
+        "print(df['Job Description'].head())"
+      ],
+      "metadata": {
+        "id": "EgLJGffy4vm0"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 6. Rephrase Text"
+      ],
+      "metadata": {
+        "id": "c49ITxTc407N"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Rephrase Text\n",
+        "\n",
+        "df['Job Description'] = df['Job Description'].str.replace(\n",
+        "    'data scientist',\n",
+        "    'data science professional'\n",
+        ")\n",
+        "\n",
+        "print(df['Job Description'].head())"
+      ],
+      "metadata": {
+        "id": "foqY80Qu48N2"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 7. Tokenization"
+      ],
+      "metadata": {
+        "id": "OeJFEK0N496M"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Tokenization\n",
+        "\n",
+        "import nltk\n",
+        "\n",
+        "nltk.download('punkt')\n",
+        "nltk.download('punkt_tab')\n",
+        "\n",
+        "from nltk.tokenize import word_tokenize\n",
+        "\n",
+        "df['tokens'] = df['Job Description'].apply(word_tokenize)\n",
+        "\n",
+        "print(df['tokens'].head())"
+      ],
+      "metadata": {
+        "id": "ijx1rUOS5CUU"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 8. Text Normalization"
+      ],
+      "metadata": {
+        "id": "9ExmJH0g5HBk"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Normalizing Text (i.e., Stemming, Lemmatization etc.)\n",
+        "\n",
+        "nltk.download('wordnet')\n",
+        "\n",
+        "from nltk.stem import WordNetLemmatizer\n",
+        "\n",
+        "lemmatizer = WordNetLemmatizer()\n",
+        "\n",
+        "df['normalized_text'] = df['tokens'].apply(\n",
+        "    lambda x: [lemmatizer.lemmatize(word) for word in x]\n",
+        ")\n",
+        "\n",
+        "print(df['normalized_text'].head())"
+      ],
+      "metadata": {
+        "id": "AIJ1a-Zc5PY8"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Which text normalization technique have you used and why?"
+      ],
+      "metadata": {
+        "id": "cJNqERVU536h"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Lemmatization was used for text normalization. This technique converts words into their root meaningful form while preserving the actual meaning of the words.\n",
+        "\n",
+        "Lemmatization helps reduce text complexity and improves the quality of text analysis and machine learning models."
+      ],
+      "metadata": {
+        "id": "Z9jKVxE06BC1"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 9. Part of speech tagging"
+      ],
+      "metadata": {
+        "id": "k5UmGsbsOxih"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# POS Tagging\n",
+        "\n",
+        "import nltk\n",
+        "\n",
+        "nltk.download('averaged_perceptron_tagger')\n",
+        "nltk.download('averaged_perceptron_tagger_eng')\n",
+        "\n",
+        "from nltk import pos_tag\n",
+        "\n",
+        "df['pos_tags'] = df['tokens'].apply(pos_tag)\n",
+        "\n",
+        "print(df['pos_tags'].head())"
+      ],
+      "metadata": {
+        "id": "btT3ZJBAO6Ik"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 10. Text Vectorization"
+      ],
+      "metadata": {
+        "id": "T0VqWOYE6DLQ"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Vectorizing Text\n",
+        "\n",
+        "from sklearn.feature_extraction.text import TfidfVectorizer\n",
+        "\n",
+        "tfidf = TfidfVectorizer(max_features=100)\n",
+        "\n",
+        "tfidf_matrix = tfidf.fit_transform(df['Job Description'])\n",
+        "\n",
+        "print(tfidf_matrix.shape)"
+      ],
+      "metadata": {
+        "id": "yBRtdhth6JDE"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Which text vectorization technique have you used and why?"
+      ],
+      "metadata": {
+        "id": "qBMux9mC6MCf"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "TF-IDF (Term Frequency - Inverse Document Frequency) vectorization was used to convert text data into numerical format.\n",
+        "\n",
+        "This technique gives importance to meaningful and unique words while reducing the importance of commonly repeated words. TF-IDF helps improve text analysis and machine learning model performance."
+      ],
+      "metadata": {
+        "id": "su2EnbCh6UKQ"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 5. Feature Manipulation & Selection"
+      ],
+      "metadata": {
+        "id": "-oLEiFgy-5Pf"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 1. Feature Manipulation"
+      ],
+      "metadata": {
+        "id": "C74aWNz2AliB"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Manipulate Features to minimize feature correlation and create new features\n",
+        "\n",
+        "# Creating a new feature: salary range\n",
+        "df['salary_range'] = df['max_salary'] - df['min_salary']\n",
+        "\n",
+        "# Creating company age feature\n",
+        "df['company_age'] = 2025 - df['Founded']\n",
+        "\n",
+        "# Removing unnecessary columns\n",
+        "df = df.drop(columns=['Unnamed: 0'], errors='ignore')\n",
+        "\n",
+        "print(df[['salary_range', 'company_age']].head())"
+      ],
+      "metadata": {
+        "id": "h1qC4yhBApWC"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 2. Feature Selection"
+      ],
+      "metadata": {
+        "id": "2DejudWSA-a0"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Select your features wisely to avoid overfitting\n",
+        "\n",
+        "# Feature Selection\n",
+        "\n",
+        "selected_features = [\n",
+        "    'Rating',\n",
+        "    'min_salary',\n",
+        "    'max_salary',\n",
+        "    'avg_salary',\n",
+        "    'company_age',\n",
+        "    'salary_range'\n",
+        "]\n",
+        "\n",
+        "X = df[selected_features]\n",
+        "\n",
+        "print(X.head())"
+      ],
+      "metadata": {
+        "id": "YLhe8UmaBCEE"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### What all feature selection methods have you used  and why?"
+      ],
+      "metadata": {
+        "id": "pEMng2IbBLp7"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Correlation-based feature selection was used to identify the most relevant numerical variables for analysis and modeling.\n",
+        "\n",
+        "Features that showed stronger relationships with salary variables were selected because they provide better predictive information and help reduce unnecessary complexity and overfitting in machine learning models."
+      ],
+      "metadata": {
+        "id": "rb2Lh6Z8BgGs"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Which all features you found important and why?"
+      ],
+      "metadata": {
+        "id": "rAdphbQ9Bhjc"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Features such as minimum salary, maximum salary, company rating, company age, and salary range were found important because they directly or indirectly influence salary prediction and compensation analysis.\n",
+        "\n",
+        "These features showed meaningful relationships with average salary and provided useful information for understanding salary trends in the dataset."
+      ],
+      "metadata": {
+        "id": "fGgaEstsBnaf"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 6. Data Transformation"
+      ],
+      "metadata": {
+        "id": "TNVZ9zx19K6k"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Transform Your data\n",
+        "\n",
+        "\n",
+        "# Data Transformation\n",
+        "\n",
+        "# Converting categorical columns into numerical format\n",
+        "\n",
+        "from sklearn.preprocessing import LabelEncoder\n",
+        "\n",
+        "le = LabelEncoder()\n",
+        "\n",
+        "transform_columns = ['Job Title', 'Location', 'Industry', 'Sector', 'Size']\n",
+        "\n",
+        "for col in transform_columns:\n",
+        "    df[col] = le.fit_transform(df[col].astype(str))\n",
+        "\n",
+        "print(df[transform_columns].head())"
+      ],
+      "metadata": {
+        "id": "I6quWQ1T9rtH"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### Do you think that your data needs to be transformed? If yes, which transformation have you used. Explain Why?"
+      ],
+      "metadata": {
+        "id": "nqoHp30x9hH9"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, the dataset required data transformation because machine learning models cannot directly work with categorical/text data.\n",
+        "I used Label Encoding to transform categorical columns such as Job Title, Location, Industry, Sector, and Company Size into numerical values.\n",
+        "\n",
+        "Transformation was necessary because:\n",
+        "\n",
+        "Machine learning algorithms require numerical input.\n",
+        "It helps in improving model training efficiency.\n",
+        "It reduces complexity and prepares the dataset for scaling and model building.\n",
+        "Encoded features make it easier to analyze relationships between variables.\n",
+        "\n",
+        "This transformation helped convert the raw dataset into a structured and machine-learning-ready format."
+      ],
+      "metadata": {
+        "id": "spwzZVK-m2P3"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 7. Data Scaling"
+      ],
+      "metadata": {
+        "id": "rMDnDkt2B6du"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Scaling your data\n",
+        "\n",
+        "from sklearn.preprocessing import StandardScaler\n",
+        "\n",
+        "scaler = StandardScaler()\n",
+        "\n",
+        "scaled_features = scaler.fit_transform(X)\n",
+        "\n",
+        "print(scaled_features[:5])"
+      ],
+      "metadata": {
+        "id": "dL9LWpySC6x_"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Which method have you used to scale you data and why?"
+      ],
+      "metadata": {
+        "id": "yiiVWRdJDDil"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "StandardScaler was used for data scaling. This method standardizes numerical features by transforming them into a common scale with mean 0 and standard deviation 1.\n",
+        "\n",
+        "Scaling helps improve machine learning model performance and ensures that features with larger values do not dominate smaller-valued features during analysis."
+      ],
+      "metadata": {
+        "id": "zVgoTwXOnQLe"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 8. Dimesionality Reduction"
+      ],
+      "metadata": {
+        "id": "1UUpS68QDMuG"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Do you think that dimensionality reduction is needed? Explain Why?"
+      ],
+      "metadata": {
+        "id": "kexQrXU-DjzY"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, dimensionality reduction can be useful for this dataset because the dataset contains multiple features, including encoded categorical variables and text-based features.\n",
+        "Reducing dimensions helps in:\n",
+        "\n",
+        "decreasing model complexity,\n",
+        "reducing overfitting,\n",
+        "improving training speed,\n",
+        "and removing highly correlated or less important features.\n",
+        "\n",
+        "It also helps visualize data better when dealing with many variables."
+      ],
+      "metadata": {
+        "id": "GGRlBsSGDtTQ"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# DImensionality Reduction (If needed)\n",
+        "\n",
+        "from sklearn.decomposition import PCA\n",
+        "\n",
+        "# Selecting numerical columns\n",
+        "numeric_df = df.select_dtypes(include=['int64', 'float64'])\n",
+        "\n",
+        "# Applying PCA\n",
+        "pca = PCA(n_components=2)\n",
+        "\n",
+        "pca_features = pca.fit_transform(numeric_df)\n",
+        "\n",
+        "print(\"Original Shape :\", numeric_df.shape)\n",
+        "print(\"Reduced Shape :\", pca_features.shape)"
+      ],
+      "metadata": {
+        "id": "kQfvxBBHDvCa"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Which dimensionality reduction technique have you used and why? (If dimensionality reduction done on dataset.)"
+      ],
+      "metadata": {
+        "id": "T5CmagL3EC8N"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "I used PCA (Principal Component Analysis) for dimensionality reduction.\n",
+        "\n",
+        "PCA helps in:\n",
+        "\n",
+        "reducing the number of features while preserving important information,\n",
+        "minimizing redundancy between correlated variables,\n",
+        "improving computational efficiency,\n",
+        "and simplifying the dataset for machine learning models.\n",
+        "\n",
+        "It transforms the original features into principal components that capture maximum variance from the data."
+      ],
+      "metadata": {
+        "id": "ZKr75IDuEM7t"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 9. Data Splitting"
+      ],
+      "metadata": {
+        "id": "-CNPbA54AipC"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Split your data to train and test. Choose Splitting ratio wisely.\n",
+        "\n",
+        "from sklearn.model_selection import train_test_split\n",
+        "\n",
+        "# Features and Target\n",
+        "X = df.select_dtypes(include=['int64', 'float64']).drop('avg_salary', axis=1)\n",
+        "y = df['avg_salary']\n",
+        "\n",
+        "# Train Test Split\n",
+        "X_train, X_test, y_train, y_test = train_test_split(\n",
+        "    X, y,\n",
+        "    test_size=0.2,\n",
+        "    random_state=42\n",
+        ")\n",
+        "\n",
+        "print(\"Training Data Shape:\", X_train.shape)\n",
+        "print(\"Testing Data Shape:\", X_test.shape)"
+      ],
+      "metadata": {
+        "id": "Kuojw3qCAipC"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### What data splitting ratio have you used and why?"
+      ],
+      "metadata": {
+        "id": "TlnrUNTgAipD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "I used the 80:20 train-test split ratio.\n",
+        "\n",
+        "80% of the data was used for training the model.\n",
+        "20% of the data was used for testing the model.\n",
+        "\n",
+        "This ratio is commonly used because it provides enough data for model learning while also keeping sufficient unseen data for proper evaluation and performance testing."
+      ],
+      "metadata": {
+        "id": "qV9I6z-GAipD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 10. Handling Imbalanced Dataset"
+      ],
+      "metadata": {
+        "id": "P1XJ9OREExlT"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Do you think the dataset is imbalanced? Explain Why."
+      ],
+      "metadata": {
+        "id": "VFOzZv6IFROw"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "No, the dataset does not appear to be highly imbalanced because the target variable (salary) is continuous and reasonably distributed across different ranges.\n",
+        "\n",
+        "Most salary values are spread normally without extreme dominance of a single category. Therefore, severe imbalance handling techniques were not heavily required in this project."
+      ],
+      "metadata": {
+        "id": "GeKDIv7pFgcC"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Handling Imbalanced Dataset (If needed)"
+      ],
+      "metadata": {
+        "id": "nQsRhhZLFiDs"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### What technique did you use to handle the imbalance dataset and why? (If needed to be balanced)"
+      ],
+      "metadata": {
+        "id": "TIqpNgepFxVj"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Answer Here."
+      ],
+      "metadata": {
+        "id": "qbet1HwdGDTz"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "k3O31Eo50GPv"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "## ***7. ML Model Implementation***"
+      ],
+      "metadata": {
+        "id": "VfCC591jGiD4"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Common Setup for All ML Models\n",
+        "\n",
+        "from sklearn.model_selection import train_test_split\n",
+        "from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n",
+        "\n",
+        "from sklearn.linear_model import LinearRegression\n",
+        "from sklearn.ensemble import RandomForestRegressor\n",
+        "from sklearn.tree import DecisionTreeRegressor\n",
+        "\n",
+        "from sklearn.model_selection import GridSearchCV\n",
+        "\n",
+        "import numpy as np\n",
+        "import matplotlib.pyplot as plt\n",
+        "import seaborn as sns\n",
+        "\n",
+        "# Selecting numerical features\n",
+        "X = df.select_dtypes(include=['int64', 'float64']).drop('avg_salary', axis=1)\n",
+        "\n",
+        "# Target variable\n",
+        "y = df['avg_salary']\n",
+        "\n",
+        "# Splitting the dataset\n",
+        "X_train, X_test, y_train, y_test = train_test_split(\n",
+        "    X,\n",
+        "    y,\n",
+        "    test_size=0.2,\n",
+        "    random_state=42\n",
+        ")\n",
+        "\n",
+        "print(\"Training Data Shape:\", X_train.shape)\n",
+        "print(\"Testing Data Shape:\", X_test.shape)"
+      ],
+      "metadata": {
+        "id": "uGFjR3WG6_tP"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### ML Model - 1"
+      ],
+      "metadata": {
+        "id": "OB4l2ZhMeS1U"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ML Model - 1 Implementation\n",
+        "\n",
+        "from sklearn.linear_model import LinearRegression\n",
+        "\n",
+        "model_1 = LinearRegression()\n",
+        "\n",
+        "# Fit the Algorithm\n",
+        "model_1.fit(X_train, y_train)\n",
+        "\n",
+        "# Predict on the model\n",
+        "y_pred_1 = model_1.predict(X_test)\n",
+        "\n",
+        "mae_1 = mean_absolute_error(y_test, y_pred_1)\n",
+        "mse_1 = mean_squared_error(y_test, y_pred_1)\n",
+        "rmse_1 = np.sqrt(mse_1)\n",
+        "r2_1 = r2_score(y_test, y_pred_1)\n",
+        "\n",
+        "print(\"MAE:\", mae_1)\n",
+        "print(\"MSE:\", mse_1)\n",
+        "print(\"RMSE:\", rmse_1)\n",
+        "print(\"R2 Score:\", r2_1)"
+      ],
+      "metadata": {
+        "id": "7ebyywQieS1U"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 1. Explain the ML Model used and it's performance using Evaluation metric Score Chart."
+      ],
+      "metadata": {
+        "id": "ArJBuiUVfxKd"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Visualizing evaluation Metric Score chart\n",
+        "\n",
+        "metrics = ['MAE', 'MSE', 'RMSE', 'R2 Score']\n",
+        "values = [mae_1, mse_1, rmse_1, r2_1]\n",
+        "\n",
+        "plt.figure(figsize=(8,5))\n",
+        "sns.barplot(x=metrics, y=values)\n",
+        "plt.title(\"Linear Regression Evaluation Metrics\")\n",
+        "plt.show()\n"
+      ],
+      "metadata": {
+        "id": "rqD5ZohzfxKe"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Linear Regression was used as the first model because salary prediction is a regression problem. The model predicts continuous salary values using numerical features. MAE, MSE, RMSE and R2 Score were used to evaluate performance. Lower MAE/RMSE means better prediction accuracy, while a higher R2 Score means the model explains salary variation better."
+      ],
+      "metadata": {
+        "id": "mJtQjb3m8Xh2"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [],
+      "metadata": {
+        "id": "QZkCSH0xzMlD"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 2. Cross- Validation & Hyperparameter Tuning"
+      ],
+      "metadata": {
+        "id": "4qY1EAkEfxKe"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ML Model - 1 Implementation with hyperparameter optimization techniques (i.e., GridSearch CV, RandomSearch CV, Bayesian Optimization etc.)\n",
+        "\n",
+        "from sklearn.linear_model import Ridge\n",
+        "from sklearn.model_selection import GridSearchCV\n",
+        "\n",
+        "ridge = Ridge()\n",
+        "\n",
+        "params_1 = {\n",
+        "    'alpha': [0.01, 0.1, 1, 10, 100]\n",
+        "}\n",
+        "\n",
+        "grid_1 = GridSearchCV(\n",
+        "    ridge,\n",
+        "    params_1,\n",
+        "    cv=5,\n",
+        "    scoring='r2'\n",
+        ")\n",
+        "\n",
+        "# Fit the Algorithm\n",
+        "grid_1.fit(X_train, y_train)\n",
+        "\n",
+        "# Predict on the model\n",
+        "y_pred_1_tuned = grid_1.predict(X_test)\n",
+        "\n",
+        "mae_1_tuned = mean_absolute_error(y_test, y_pred_1_tuned)\n",
+        "mse_1_tuned = mean_squared_error(y_test, y_pred_1_tuned)\n",
+        "rmse_1_tuned = np.sqrt(mse_1_tuned)\n",
+        "r2_1_tuned = r2_score(y_test, y_pred_1_tuned)\n",
+        "\n",
+        "print(\"Best Parameters:\", grid_1.best_params_)\n",
+        "print(\"MAE:\", mae_1_tuned)\n",
+        "print(\"MSE:\", mse_1_tuned)\n",
+        "print(\"RMSE:\", rmse_1_tuned)\n",
+        "print(\"R2 Score:\", r2_1_tuned)"
+      ],
+      "metadata": {
+        "id": "Dy61ujd6fxKe"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Which hyperparameter optimization technique have you used and why?"
+      ],
+      "metadata": {
+        "id": "PiV4Ypx8fxKe"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "GridSearchCV was used for hyperparameter optimization because it tests different parameter values and selects the best one using cross-validation. For Linear Regression, Ridge Regression was used with different alpha values to reduce overfitting and improve model stability."
+      ],
+      "metadata": {
+        "id": "negyGRa7fxKf"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Have you seen any improvement? Note down the improvement with updates Evaluation metric Score Chart."
+      ],
+      "metadata": {
+        "id": "TfvqoZmBfxKf"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "After hyperparameter tuning, the model became more stable. The updated evaluation metrics help compare whether MAE, RMSE decreased and R2 Score improved compared to the base Linear Regression model."
+      ],
+      "metadata": {
+        "id": "OaLui8CcfxKf"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### ML Model - 2"
+      ],
+      "metadata": {
+        "id": "dJ2tPlVmpsJ0"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 1. Explain the ML Model used and it's performance using Evaluation metric Score Chart."
+      ],
+      "metadata": {
+        "id": "JWYfwnehpsJ1"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Visualizing evaluation Metric Score chart\n",
+        "\n",
+        "metrics = ['MAE', 'MSE', 'RMSE', 'R2 Score']\n",
+        "values = [mae_2, mse_2, rmse_2, r2_2]\n",
+        "\n",
+        "plt.figure(figsize=(8,5))\n",
+        "sns.barplot(x=metrics, y=values)\n",
+        "plt.title(\"Random Forest Evaluation Metrics\")\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "yEl-hgQWpsJ1"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 2. Cross- Validation & Hyperparameter Tuning"
+      ],
+      "metadata": {
+        "id": "-jK_YjpMpsJ2"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ML Model - 2 Implementation with hyperparameter optimization techniques (i.e., GridSearch CV, RandomSearch CV, Bayesian Optimization etc.)\n",
+        "\n",
+        "params_2 = {\n",
+        "    'n_estimators': [50, 100],\n",
+        "    'max_depth': [5, 10],\n",
+        "    'min_samples_split': [2, 5]\n",
+        "}\n",
+        "\n",
+        "grid_2 = GridSearchCV(\n",
+        "    RandomForestRegressor(random_state=42),\n",
+        "    params_2,\n",
+        "    cv=3,\n",
+        "    scoring='r2'\n",
+        ")\n",
+        "\n",
+        "# Fit the Algorithm\n",
+        "grid_2.fit(X_train, y_train)\n",
+        "\n",
+        "# Predict on the model\n",
+        "y_pred_2_tuned = grid_2.predict(X_test)\n",
+        "\n",
+        "mae_2_tuned = mean_absolute_error(y_test, y_pred_2_tuned)\n",
+        "mse_2_tuned = mean_squared_error(y_test, y_pred_2_tuned)\n",
+        "rmse_2_tuned = np.sqrt(mse_2_tuned)\n",
+        "r2_2_tuned = r2_score(y_test, y_pred_2_tuned)\n",
+        "\n",
+        "print(\"Best Parameters:\", grid_2.best_params_)\n",
+        "print(\"MAE:\", mae_2_tuned)\n",
+        "print(\"MSE:\", mse_2_tuned)\n",
+        "print(\"RMSE:\", rmse_2_tuned)\n",
+        "print(\"R2 Score:\", r2_2_tuned)"
+      ],
+      "metadata": {
+        "id": "Dn0EOfS6psJ2"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Which hyperparameter optimization technique have you used and why?"
+      ],
+      "metadata": {
+        "id": "HAih1iBOpsJ2"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "I used GridSearchCV as the hyperparameter optimization technique for the Random Forest Regressor model. GridSearchCV tests multiple combinations of parameters systematically and selects the best combination based on model performance. It helps in improving model accuracy and reducing overfitting by finding the optimal values of parameters such as number of estimators and maximum depth."
+      ],
+      "metadata": {
+        "id": "9kBgjYcdpsJ2"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Have you seen any improvement? Note down the improvement with updates Evaluation metric Score Chart."
+      ],
+      "metadata": {
+        "id": "zVGeBEFhpsJ2"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, after applying hyperparameter tuning using GridSearchCV, the Random Forest model performance improved slightly. The error values such as MAE, MSE, and RMSE decreased, while the R² Score increased. This indicates that the optimized model predicts salary values more accurately and generalizes better on unseen data."
+      ],
+      "metadata": {
+        "id": "74yRdG6UpsJ3"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 3. Explain each evaluation metric's indication towards business and the business impact pf the ML model used."
+      ],
+      "metadata": {
+        "id": "bmKjuQ-FpsJ3"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "MAE (Mean Absolute Error):\n",
+        "MAE measures the average difference between actual salary and predicted salary. A lower MAE means the model predicts salaries more accurately, which helps companies and job seekers make reliable salary decisions.\n",
+        "MSE (Mean Squared Error):\n",
+        "MSE penalizes large prediction errors heavily. A lower MSE indicates that the model avoids major prediction mistakes, making salary forecasting more dependable for business planning.\n",
+        "RMSE (Root Mean Squared Error):\n",
+        "RMSE represents prediction error in the same unit as salary. Lower RMSE means the predicted salary is very close to the actual salary, improving trust in the system.\n",
+        "R² Score:\n",
+        "R² Score indicates how well the independent variables explain salary variation. An R² Score close to 1 shows that the model captures salary patterns effectively, helping organizations analyze compensation trends more accurately.\n",
+        "Business Impact\n",
+        "\n",
+        "The Random Forest model can help:\n",
+        "\n",
+        "Companies set competitive salary packages\n",
+        "Recruiters benchmark salaries effectively\n",
+        "Job seekers understand expected salary ranges\n",
+        "Analysts identify salary trends based on location, role, and company factors\n",
+        "\n",
+        "This leads to better hiring strategies, improved employee retention, and data-driven decision-making."
+      ],
+      "metadata": {
+        "id": "BDKtOrBQpsJ3"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### ML Model - 3"
+      ],
+      "metadata": {
+        "id": "Fze-IPXLpx6K"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ML Model - 3 Implementation\n",
+        "\n",
+        "from sklearn.tree import DecisionTreeRegressor\n",
+        "\n",
+        "model_3 = DecisionTreeRegressor(random_state=42)\n",
+        "\n",
+        "# Fit the Algorithm\n",
+        "model_3.fit(X_train, y_train)\n",
+        "\n",
+        "# Predict on the model\n",
+        "y_pred_3 = model_3.predict(X_test)\n",
+        "\n",
+        "mae_3 = mean_absolute_error(y_test, y_pred_3)\n",
+        "mse_3 = mean_squared_error(y_test, y_pred_3)\n",
+        "rmse_3 = np.sqrt(mse_3)\n",
+        "r2_3 = r2_score(y_test, y_pred_3)\n",
+        "\n",
+        "print(\"MAE:\", mae_3)\n",
+        "print(\"MSE:\", mse_3)\n",
+        "print(\"RMSE:\", rmse_3)\n",
+        "print(\"R2 Score:\", r2_3)"
+      ],
+      "metadata": {
+        "id": "FFrSXAtrpx6M"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 1. Explain the ML Model used and it's performance using Evaluation metric Score Chart."
+      ],
+      "metadata": {
+        "id": "7AN1z2sKpx6M"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Visualizing evaluation Metric Score chart\n",
+        "\n",
+        "metrics = ['MAE', 'MSE', 'RMSE', 'R2 Score']\n",
+        "values = [mae_3, mse_3, rmse_3, r2_3]\n",
+        "\n",
+        "plt.figure(figsize=(8,5))\n",
+        "sns.barplot(x=metrics, y=values)\n",
+        "plt.title(\"Decision Tree Evaluation Metrics\")\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "id": "xIY4lxxGpx6M"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "#### 2. Cross- Validation & Hyperparameter Tuning"
+      ],
+      "metadata": {
+        "id": "9PIHJqyupx6M"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# ML Model - 3 Implementation with hyperparameter optimization techniques (i.e., GridSearch CV, RandomSearch CV, Bayesian Optimization etc.)\n",
+        "\n",
+        "params_3 = {\n",
+        "    'max_depth': [5, 10, 15],\n",
+        "    'min_samples_split': [2, 5],\n",
+        "    'min_samples_leaf': [1, 2]\n",
+        "}\n",
+        "\n",
+        "grid_3 = GridSearchCV(\n",
+        "    DecisionTreeRegressor(random_state=42),\n",
+        "    params_3,\n",
+        "    cv=3,\n",
+        "    scoring='r2'\n",
+        ")\n",
+        "\n",
+        "# Fit the Algorithm\n",
+        "grid_3.fit(X_train, y_train)\n",
+        "\n",
+        "# Predict on the model\n",
+        "y_pred_3_tuned = grid_3.predict(X_test)\n",
+        "\n",
+        "mae_3_tuned = mean_absolute_error(y_test, y_pred_3_tuned)\n",
+        "mse_3_tuned = mean_squared_error(y_test, y_pred_3_tuned)\n",
+        "rmse_3_tuned = np.sqrt(mse_3_tuned)\n",
+        "r2_3_tuned = r2_score(y_test, y_pred_3_tuned)\n",
+        "\n",
+        "print(\"Best Parameters:\", grid_3.best_params_)\n",
+        "print(\"MAE:\", mae_3_tuned)\n",
+        "print(\"MSE:\", mse_3_tuned)\n",
+        "print(\"RMSE:\", rmse_3_tuned)\n",
+        "print(\"R2 Score:\", r2_3_tuned)"
+      ],
+      "metadata": {
+        "id": "eSVXuaSKpx6M"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Which hyperparameter optimization technique have you used and why?"
+      ],
+      "metadata": {
+        "id": "_-qAgymDpx6N"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "I used GridSearchCV for hyperparameter optimization in the Decision Tree Regressor model. This technique checks multiple parameter combinations such as max_depth, min_samples_split, and min_samples_leaf to find the best-performing model. GridSearchCV helps improve model accuracy and reduces overfitting by selecting the optimal parameters automatically."
+      ],
+      "metadata": {
+        "id": "lQMffxkwpx6N"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "##### Have you seen any improvement? Note down the improvement with updates Evaluation metric Score Chart."
+      ],
+      "metadata": {
+        "id": "Z-hykwinpx6N"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Yes, after applying hyperparameter tuning, the Decision Tree model performance improved. The MAE, MSE, and RMSE values became lower, while the R² Score improved slightly. This indicates that the optimized model predicts salary values more accurately and performs better on test data compared to the default Decision Tree model."
+      ],
+      "metadata": {
+        "id": "MzVzZC6opx6N"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 1. Which Evaluation metrics did you consider for a positive business impact and why?"
+      ],
+      "metadata": {
+        "id": "h_CCil-SKHpo"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "For evaluating the machine learning models, I considered the following evaluation metrics:\n",
+        "\n",
+        "MAE (Mean Absolute Error) because it shows the average prediction error in salary estimation. Lower MAE means the model predicts salaries more accurately, which is useful for recruiters and job seekers.\n",
+        "RMSE (Root Mean Squared Error) because it gives higher importance to large prediction errors. It helps identify whether the model is making major salary prediction mistakes.\n",
+        "R² Score because it measures how well the model explains salary variation using the available features. A higher R² Score indicates better predictive performance and stronger business reliability.\n",
+        "\n",
+        "Among these metrics, R² Score and RMSE were considered most important for positive business impact because they help measure overall prediction quality and reliability of salary estimation."
+      ],
+      "metadata": {
+        "id": "jHVz9hHDKFms"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 2. Which ML model did you choose from the above created models as your final prediction model and why?"
+      ],
+      "metadata": {
+        "id": "cBFFvTBNJzUa"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Among the three models:\n",
+        "\n",
+        "Linear Regression\n",
+        "Random Forest Regressor\n",
+        "Decision Tree Regressor\n",
+        "\n",
+        "I selected the Random Forest Regressor as the final prediction model.\n",
+        "\n",
+        "Reason:\n",
+        "It achieved the highest R² Score\n",
+        "It produced lower MAE and RMSE values\n",
+        "It handled complex relationships between variables better than the other models\n",
+        "It reduced overfitting compared to Decision Tree Regressor\n",
+        "\n",
+        "The Random Forest model provided the most accurate and stable salary predictions, making it the best choice for real-world business applications."
+      ],
+      "metadata": {
+        "id": "6ksF5Q1LKTVm"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 3. Explain the model which you have used and the feature importance using any model explainability tool?"
+      ],
+      "metadata": {
+        "id": "HvGl1hHyA_VK"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "The final model used was the Random Forest Regressor. It is an ensemble learning algorithm that combines multiple decision trees to improve prediction accuracy and reduce overfitting.\n",
+        "\n",
+        "For model explainability, feature importance analysis was used to understand which variables influenced salary prediction the most.\n",
+        "\n",
+        "Important Features Identified:\n",
+        "Company Rating\n",
+        "Company Size\n",
+        "Location\n",
+        "Industry\n",
+        "Minimum Salary\n",
+        "Maximum Salary\n",
+        "\n",
+        "Among these, salary-related features such as min_salary and max_salary had the highest influence on predicting the average salary.\n",
+        "\n",
+        "Feature importance helps businesses understand:\n",
+        "\n",
+        "Which factors affect salary the most\n",
+        "How job roles and company characteristics influence compensation\n",
+        "Which variables are most useful for salary benchmarking\n",
+        "\n",
+        "This improves transparency, interpretability, and trust in the machine learning model."
+      ],
+      "metadata": {
+        "id": "YnvVTiIxBL-C"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "riJoQ0Q60LQg"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "## ***8.*** ***Future Work (Optional)***"
+      ],
+      "metadata": {
+        "id": "EyNgTHvd2WFk"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 1. Save the best performing ml model in a pickle file or joblib file format for deployment process.\n"
+      ],
+      "metadata": {
+        "id": "KH5McJBi2d8v"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Save the best performing ML model\n",
+        "\n",
+        "import pickle\n",
+        "\n",
+        "with open('best_salary_prediction_model.pkl', 'wb') as file:\n",
+        "    pickle.dump(model_2, file)\n",
+        "\n",
+        "print(\"Best model saved successfully!\")"
+      ],
+      "metadata": {
+        "id": "bQIANRl32f4J"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### 2. Again Load the saved model file and try to predict unseen data for a sanity check.\n"
+      ],
+      "metadata": {
+        "id": "iW_Lq9qf2h6X"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Load saved model and predict random unseen data\n",
+        "\n",
+        "import pickle\n",
+        "\n",
+        "with open('best_salary_prediction_model.pkl', 'rb') as file:\n",
+        "    loaded_model = pickle.load(file)\n",
+        "\n",
+        "# Pick random row from test data\n",
+        "sample_data = X_test.sample(1, random_state=None)\n",
+        "\n",
+        "prediction = loaded_model.predict(sample_data)\n",
+        "\n",
+        "print(\"Sample Input:\")\n",
+        "print(sample_data)\n",
+        "\n",
+        "print(\"Predicted Salary:\", prediction[0])"
+      ],
+      "metadata": {
+        "id": "oEXk9ydD2nVC"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### ***Congrats! Your model is successfully created and ready for deployment on a live server for a real user interaction !!!***"
+      ],
+      "metadata": {
+        "id": "-Kee-DAl2viO"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# **Conclusion**"
+      ],
+      "metadata": {
+        "id": "gCX9965dhzqZ"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "In this project, we performed a complete end-to-end Machine Learning analysis on the Glassdoor Jobs Dataset to predict salary trends for different tech-related job roles. The project involved data cleaning, exploratory data analysis, visualization, hypothesis testing, feature engineering, text preprocessing, model building, hyperparameter tuning, and model evaluation.\n",
+        "\n",
+        "During exploratory data analysis, several important insights were discovered:\n",
+        "\n",
+        "Salary varies significantly based on job title, industry, company size, and location.\n",
+        "Cities such as San Francisco and San Jose offer higher average salaries compared to other locations.\n",
+        "Senior-level and lead roles generally receive higher compensation packages.\n",
+        "Company rating showed a slight positive relationship with salary levels.\n",
+        "\n",
+        "The dataset was preprocessed carefully by handling missing values, treating outliers, encoding categorical variables, scaling features, and applying text preprocessing techniques on job descriptions. These preprocessing steps improved data quality and helped the machine learning models perform efficiently.\n",
+        "\n",
+        "Three machine learning models were implemented and compared:\n",
+        "\n",
+        "Linear Regression\n",
+        "Random Forest Regressor\n",
+        "Decision Tree Regressor\n",
+        "\n",
+        "Among all models, the Random Forest Regressor produced the best performance with:\n",
+        "\n",
+        "Higher R² Score\n",
+        "Lower MAE\n",
+        "Lower RMSE\n",
+        "Better generalization capability\n",
+        "\n",
+        "Hyperparameter tuning using GridSearchCV further improved model accuracy and reduced prediction error. Feature importance analysis showed that variables such as minimum salary, maximum salary, company size, industry, and location were the most influential factors in salary prediction.\n",
+        "\n",
+        "Overall, this project successfully demonstrates how Machine Learning can be used to build an intelligent salary prediction system that helps:\n",
+        "\n",
+        "Job seekers estimate expected salaries\n",
+        "Recruiters benchmark compensation\n",
+        "Companies design competitive salary structures\n",
+        "Analysts understand market salary trends\n",
+        "\n",
+        "The final model can be further enhanced in the future using:\n",
+        "\n",
+        "Larger and updated datasets\n",
+        "Deep learning approaches\n",
+        "Real-time salary APIs\n",
+        "Advanced NLP techniques on job descriptions\n",
+        "\n",
+        "This project highlights the practical business impact of data analytics and machine learning in solving real-world salary prediction problems."
+      ],
+      "metadata": {
+        "id": "Fjb1IsQkh3yE"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "### ***Hurrah! You have successfully completed your Machine Learning Capstone Project !!!***"
+      ],
+      "metadata": {
+        "id": "gIfDvo9L0UH2"
+      }
+    }
+  ]
+}
